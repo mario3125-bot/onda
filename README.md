@@ -1,0 +1,37 @@
+# ONDA 1.1
+
+Reproductor para Android 8 o posterior con biblioteca local, favoritos, playlists, búsqueda, enlaces de YouTube y exportación ZIP. La reproducción de archivos locales funciona sin conexión. El catálogo en línea depende de cada proveedor. Los videos pueden contener anuncios y Apple Music ofrece muestras.
+
+[Descargar ONDA](https://onda-musica-android.free-sole-8379.chatgpt.site/) · [Instalador APK](output/ONDA.apk) · [Copia ZIP](output/ONDA-Android.zip)
+
+![Código QR de descarga](site/onda-qr.png)
+
+## Contenido
+
+- `output/` contiene los archivos de distribución, la aplicación web instalable, su manifiesto y el servicio de caché.
+- `work/app` es la plantilla HTML, CSS y JavaScript. Se empaqueta con las bibliotecas Lucide, jsmediatags y JSZip, las imágenes de Unsplash y seis muestras instrumentales. Los nombres de las imágenes corresponden a identificadores de images.unsplash.com. El generador de música utiliza NumPy y FFmpeg.
+- `work/android/` contiene el proyecto Java, el manifiesto, los recursos y los scripts para empaquetar la interfaz en Android WebView. El proveedor de archivos permite compartir el APK por separado de la biblioteca.
+- `site/` contiene la página pública y el QR. Para desplegarla como sitio estático, copiar también `output/ONDA.apk` a `site/ONDA.apk`. El QR y los enlaces de la página corresponden al dominio publicado.
+
+## Desarrollo
+
+Desde la raíz, con Python 3 y curl instalados, ejecutar lo siguiente.
+
+```sh
+(cd work && python3 build.py)
+python3 work/server.py
+```
+
+Abrir http://localhost:3000/Onda.html. El servidor auxiliar está pensado para desarrollo. Las pruebas de interfaz usan Playwright y Chromium en /usr/bin/chromium. Con el servidor activo ejecutar `python3 work/reg.py`, `python3 work/linktest.py` y `python3 work/check.py`. Las pruebas del contenido del APK y el botón de compartir usan Chromium y una simulación de la interfaz nativa. Queda pendiente probar en dispositivos físicos.
+
+## Compilar para Android
+
+En Linux con Java 21, Python 3 y zip, colocar dentro de `work/android/` las Build Tools 35.0.0 en `android-15/`, la plataforma 35 en `sdk/android.jar` y el compilador Eclipse ECJ 3.36.0 en `ecj.jar`. Usar un almacén de claves privado `onda.p12` y su contraseña en `pass`, ambos fuera de Git. Ejecutar `bash compile.sh` desde esa carpeta para producir `release.apk`. Una actualización de una instalación existente requiere el mismo certificado y un código de versión mayor. Conservar la clave de producción en un respaldo privado.
+
+## Verificar
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+La música importada y los datos personales se almacenan en el dispositivo. La distribución no contiene claves privadas ni bibliotecas de usuarios.

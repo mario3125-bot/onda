@@ -1,0 +1,314 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="manifest" href="./onda.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="./180.png"><link rel="icon" href="./192.png"><meta name="theme-color" content="#0c0d10"><meta name="apple-mobile-web-app-capable" content="yes"><title>Onda · Música sin anuncios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0d10;color:#fafafa;font:15px system-ui;--m:#64f1c2;--l:#a6a8b1;color-scheme:dark}button,input,select{font:inherit;color:inherit;border:0;background:none}button,label,header,section,footer,article,.line{display:flex;align-items:center;gap:12px}button{cursor:pointer;padding:10px;border-radius:10px;font-weight:550;justify-content:center}button:hover,article:hover{background-color:#ffffff12}svg{width:20px;height:20px;flex:none}aside{position:fixed;width:225px;inset:0 auto 0 0;padding:30px 20px 120px;background:#121317;border-right:1px solid #ffffff10;overflow:auto}aside button{width:100%;justify-content:start;color:var(--l);margin:4px 0;padding:13px;overflow-wrap:anywhere}strong{display:flex;align-items:center;gap:8px;font-size:29px;letter-spacing:-1px;margin:0 10px 35px}strong svg{color:var(--m);width:36px;height:36px;stroke-width:3}small{display:block;color:var(--l);font-size:13px;margin-top:4px}aside small,.tag{font-size:11px;font-weight:bold;letter-spacing:2px;margin:32px 10px 14px}.on{color:var(--m)!important;background:#64f1c215}main{margin-left:225px;padding:25px 4vw 145px}header{justify-content:space-between;margin-bottom:26px}label,select,dialog input{background:#1c1d23;color:var(--l);padding:12px 16px;border-radius:24px}label{width:min(52%,475px)}input{min-width:0;width:100%;color:white}label input{outline:none}.solid,#play{background:var(--m);color:#071711;border-radius:30px;padding:12px 21px}.solid:hover,#play:hover{background:#abffdc}#hero{background-size:cover;background-position:center 54%;border-radius:22px;padding:38px;position:relative}.tag{color:var(--m);margin:0}h1{font-size:clamp(42px,5vw,78px);letter-spacing:-.055em;margin:9px 0 0}p{color:#eee;margin:5px 0 26px}#arrows{position:absolute;right:22px;bottom:24px}#arrows button{background:#10111699;border:1px solid #ffffff45;border-radius:50%}h2{letter-spacing:-.7px;font-size:24px;margin:29px 0 17px}#cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}#cards button{background-size:cover;background-position:center;height:clamp(96px,9vw,155px);align-items:end;justify-content:start;padding:14px;font-size:17px;font-weight:bold;border-radius:15px}#cards button:hover{transform:translateY(-3px)}article{padding:8px;border-radius:12px;color:var(--l);font-size:14px}article img,footer img{width:48px;height:48px;object-fit:cover;border-radius:8px}article button:first-child{justify-content:start;text-align:left;color:white;flex:1;padding:0;min-width:0}article span{width:20%}b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}footer{position:fixed;bottom:0;width:100%;background:#17181efc;border-top:1px solid #ffffff17;padding:14px 3%;justify-content:space-between}footer section{width:28%;min-width:0}footer>section:last-child{justify-content:end}footer center{width:44%}center section{width:100%;justify-content:center;font-size:12px;color:var(--l)}#play{padding:12px}input[type=range]{accent-color:var(--m);height:5px;cursor:pointer}#vol{max-width:120px}dialog{background:#202128;color:white;border:none;border-radius:20px;padding:24px;width:min(420px,92vw)}dialog::backdrop{background:#000a}dialog button,dialog input{width:100%;margin-top:10px;overflow-wrap:anywhere}dialog input{background:#101115}select{max-width:100%;font-size:14px}#filters{flex-wrap:wrap;margin-bottom:12px}#mobile{display:none}
+@media(max-width:980px){#cards{grid-template-columns:repeat(3,1fr)}aside{width:185px;padding:22px 10px 130px}main{margin-left:185px;padding-inline:3vw}article span{display:none}}
+@media(max-width:740px){aside{display:none}main{margin:0;padding:16px 15px 160px}#mobile{display:flex;justify-content:space-between;margin-bottom:15px}strong{margin:0;font-size:23px}header{margin-bottom:16px}label{flex:1;min-width:0;padding:11px}header button.solid{font-size:13px;padding:12px}#hero{padding:24px 18px}#arrows{right:12px;bottom:24px;gap:5px}#cards{gap:8px}#cards button{padding:8px;font-size:13px;height:81px}article{gap:2px;padding:7px 0}article button{padding:10px 7px}footer{flex-wrap:wrap;gap:4px;padding:9px 12px calc(12px + env(safe-area-inset-bottom))}footer>section:last-child{display:none}footer>section,footer center{width:100%}center section{gap:6px}footer img{height:34px;width:34px}footer>section button{margin-left:auto}h2{font-size:21px;margin:22px 0 12px}select{padding:9px;font-size:13px}#filters{gap:5px}body{font-size:14px}}
+a{color:var(--m);font-size:13px}#online{margin-bottom:18px}#hits>div{margin-top:12px}#hits article button:first-child{padding:10px 4px}button:disabled{opacity:.42;cursor:default}button:focus-visible,label:focus-within{outline:2px solid var(--m)}#seek{height:20px}#pick label{width:100%;margin:5px 0;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}#pick input{width:20px;flex:none;accent-color:var(--m)}#pick{max-height:30vh;overflow:auto}main{padding-bottom:190px}#now b{min-width:0}.track{padding:16px 0;border-bottom:1px solid #ffffff20;overflow-wrap:anywhere}.track strong{font-size:17px;letter-spacing:0;margin:0}.track section{flex-wrap:wrap;margin-top:8px}.track section a:first-child{padding:9px;background:#64f1c21a;border-radius:10px}.track button{padding:6px;color:var(--l)}.track button small{margin:0}summary{cursor:pointer;margin:22px 0;font-weight:bold}#hits article small{white-space:normal}#hits article b{white-space:normal}[hidden]{display:none!important}#installBtn{color:var(--m);padding:8px 0}#installRow{margin:-10px 0 14px;flex-wrap:wrap;gap:6px 16px}#offlineStatus{margin:0;font-size:12px}</style>
+<script>ZIPJS
+</script><script>ICONS
+</script><script>TAGS
+</script>
+<input hidden type=file accept=".zip" id=zipfile><aside id=side></aside><main><section id=mobile><strong><i data-lucide=audio-lines></i>Onda</strong><button onclick="popup(side.innerHTML)"><i data-lucide=menu></i> Menú</button></section>
+<header><label><i data-lucide=search></i><input type=search id=q placeholder="Buscar canciones, artistas o estilos"></label><button class=solid onclick="files.click()"><i data-lucide=plus></i>Importar</button></header><section id=installRow><button id=installBtn><i data-lucide=smartphone></i>Instalar ONDA</button><small role=status id=offlineStatus></small></section>
+<input hidden id=files multiple type=file accept="audio/*"><section id=mode style="flex-wrap:wrap;margin-bottom:16px;gap:6px"></section><div id=online></div><div id=toparea></div><h2 id=heading></h2><section id=filters></section><div id=rows></div></main>
+<footer><section id=now></section><center><section id=controls></section><section><time id=elapsed>0:00</time><input aria-label=Posición type=range id=seek value=0 max=1000><time id=duration>0:00</time></section></center><section><i data-lucide=volume-2></i><input aria-label=Volumen id=vol type=range value=75></section></footer>
+<dialog id=box></dialog>
+<script>
+const pics=PICS,music=MUSIC, a=new Audio(),icon=n=>'<i data-lucide="'+n+'"></i>',icons=()=>lucide.createIcons(),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),btn=(i,f,t='',c='')=>'<button title="'+esc(t||i)+'" class="'+c+'" onclick="'+f+'">'+icon(i)+esc(t)+'</button>'
+let songs=['Horizonte','Ciudad neón','Luz de abril','Café de lluvia','Neblina','A contraluz'].map((t,i)=>({t,r:['Bruma','Vértice','Luma','Bruma','Norte','Luma'][i],g:['Chill','Electrónica','Pop','Lo-fi','Ambient','R&B'][i],s:['Downtempo','House','Synth pop','Chillhop','Atmosférico','Soul'][i],p:i,u:music[i]}))
+let lists=[{name:'Favoritos',ids:[]}],page=-1,cur=0,slide=0,queue=[],random=false,loop=false,F=['','',''],db
+const request=indexedDB.open('onda1',1)
+request.onupgradeneeded=()=>request.result.createObjectStore('data')
+request.onsuccess=()=>{db=request.result;let get=db.transaction('data').objectStore('data').get('library');get.onsuccess=()=>{if(get.result){lists=get.result.l;songs.push(...get.result.x.map(o=>({...o,u:o.yt?null:o.aid?remote(o.aid):URL.createObjectURL(o.file)})));render()}}}
+function save(){if(!db)return alert('Almacenamiento local no disponible');let tr=db.transaction('data','readwrite');tr.onabort=()=>alert('No se pudo guardar. Revisa el espacio disponible.');tr.objectStore('data').put({l:lists,x:songs.slice(6)},'library')}
+function popup(html){box.innerHTML=html+btn('x','box.close()','Cerrar');box.showModal();icons()}
+function go(n){resetSearch();page=n;q.value='';F=['','',''];box.close();render();scrollTo(0,0)}
+function create(i){popup('<h2>Nueva playlist</h2><form id=form><input required maxlength=60 placeholder="Nombre de playlist" id=nm><button class=solid>Crear playlist</button></form>');form.onsubmit=e=>{e.preventDefault();if(!nm.value.trim())return;lists.push({name:nm.value.trim(),ids:i>=0?[i]:[]});save();go(lists.length-1)}}
+function add(i){popup('<h2>'+esc(songs[i].t)+'</h2>'+lists.map((l,k)=>btn(l.ids.includes(i)?'check':'plus','toggle('+k+','+i+');box.close()',l.name)).join('')+btn('list-plus','create('+i+')','Nueva playlist')+(i>=6&&!songs[i].aid?btn('pencil','edit('+i+')','Editar datos'):''))}
+function toggle(k,i){let l=lists[k];l.ids=l.ids.includes(i)?l.ids.filter(j=>j!==i):l.ids.concat(i)
+if(originList===k&&!l.ids.includes(i)){
+ let pos=queue.indexOf(i)
+ queue=queue.filter(x=>x!==i)
+ if(cur===i){
+ let running=!a.paused
+ a.pause();a.removeAttribute('src');a.load()
+ cur=queue[pos]??queue[0]??0
+ elapsed.textContent=duration.textContent='0:00';seek.value=0
+ if(running&&queue.length)start(cur,true)
+ }
+}
+save();render()}
+function edit(i){popup('<h2>Editar canción</h2><form id=form>'+['t','r','g','s'].map((k,j)=>['Título','Artista','Género','Estilo'][j]+'<input required name="'+k+'" value="'+esc(songs[i][k])+'"><br><br>').join('')+'<button class=solid>Guardar</button></form>');form.onsubmit=e=>{e.preventDefault();Object.assign(songs[i],Object.fromEntries(new FormData(form)));save();go(-2)}}
+function cover(o){if(o.yt)return icon('youtube')+'<b>'+esc(o.t)+'<small>Abrir en YouTube ↗</small></b>';return '<img alt="" src="'+pics[o.p]+'"><b>'+esc(o.t)+'<small>'+esc(o.r)+'</small></b>'}
+function heart(i){return btn('heart','toggle(0,'+i+')','',lists[0].ids.includes(i)?'on':'')}
+let localOnly=true,webRequest
+try{localOnly=localStorage.ondaSources!=='web'}catch{}
+const allowed=i=>!songs[i].yt&&(!localOnly||!songs[i].aid)
+function changeSources(){
+ localOnly=!localOnly
+ try{localStorage.ondaSources=localOnly?'local':'web'}catch{}
+ webRequest?.abort()
+ resetSearch()
+ sample.removeAttribute('src');sample.load()
+ if(!allowed(cur)){a.pause();a.removeAttribute('src');a.load();cur=0;elapsed.textContent=duration.textContent='0:00';seek.value=0}
+ queue=queue.filter(allowed);F=['','',''];render();searchUI()
+}
+let originList=-1
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function names(){
+ const dict={'shuffle':'Reproducción aleatoria','skip-back':'Anterior','skip-forward':'Siguiente','repeat-1':'Repetir canción','circle-plus':'Añadir a playlist o editar','chevron-right':'Siguiente destacada','chevron-left':'Anterior destacada','heart':'Favoritos'}
+ for(let b of document.querySelectorAll('button[title]')){
+ let key=b.dataset.key||b.title
+ if(!Object.hasOwn(dict,key))continue
+ b.dataset.key=key
+ b.title=dict[key]
+ if(['shuffle','repeat-1','heart'].includes(key))b.setAttribute('aria-pressed',b.classList.contains('on'))
+ b.setAttribute('aria-label',b.title)
+ }
+ play.title=a.paused?'Reproducir':'Pausar';play.setAttribute('aria-label',play.title)
+}
+function render(){
+let active=document.activeElement,region=active.closest('aside,#now,#controls,#filters,#rows,#mode,#toparea')
+let action=active.getAttribute('onclick'),index=region?[...region.querySelectorAll('button,select')].indexOf(active):-1
+
+mode.innerHTML=btn(localOnly?'shield-check':'globe','changeSources()',localOnly?'Sin anuncios · Solo local':'En línea · Posibles anuncios',localOnly?'on':'')+'<small>'+(localOnly?'Toca para habilitar fuentes externas.':'Toca para volver al modo local.')+'</small>'
+
+mode.innerHTML+=btn('youtube','ytForm()','Guardar video')
+side.innerHTML='<strong>'+icon('audio-lines')+'Onda</strong>'+btn('compass','go(-1)','Explorar',page==-1?'on':'')+btn('library','go(-2)','Biblioteca',page==-2?'on':'')+btn('heart','go(0)','Favoritos',page==0?'on':'')+'<small>PLAYLISTS</small>'+btn('circle-plus','create(-1)','Nueva playlist')+lists.slice(1).map((l,k)=>btn('list-music','go('+(k+1)+')',l.name,page==k+1?'on':'')).join('')
+let h=songs[slide],home=page==-1&&!q.value
+toparea.innerHTML=home?'<div id=hero style="background-image:linear-gradient(90deg,#100e19ee,transparent),url('+pics[slide]+')"><div class=tag>PISTA DESTACADA</div><h1>'+h.t+'</h1><p>'+h.r+' · '+h.g+' · '+h.s+'</p>'+btn('play','start('+slide+')','Escuchar','solid')+'<section id=arrows>'+btn('chevron-left','slide=(slide+5)%6;render()')+btn('chevron-right','slide=(slide+1)%6;render()')+'</section></div><h2>Explora por género</h2><div id=cards>'+songs.slice(0,6).map((o,i)=>'<button onclick="go(-2);F[0]=songs['+i+'].g;render()" style="background-image:linear-gradient(0deg,#090916de,transparent),url('+pics[o.p]+')">'+o.g+'</button>').join('')+'</div>':''
+if(localOnly&&page>=0&&lists[page].ids.some(i=>songs[i].aid&&!allowed(i)))toparea.innerHTML='<small>Las pistas en línea siguen guardadas y se omiten en modo local.</small>';heading.textContent=q.value?'Resultados':home?'Para ti':page==-2?'Mi biblioteca':lists[page].name
+let ids=page<0?songs.map((_,i)=>i):lists[page].ids,keys=['g','r','s'];ids=ids.filter(i=>songs[i].yt||allowed(i))
+filters.innerHTML=keys.map((k,j)=>'<select aria-label="'+['Género','Artista','Estilo'][j]+'" onchange="F['+j+']=this.value;render()"><option value="">'+['Género','Artista','Estilo'][j]+'</option>'+[...new Set(ids.map(i=>songs[i][k]))].map(v=>'<option '+(F[j]==v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>').join('')+btn('play','if(visible.some(allowed))start(visible.find(allowed))','Reproducir')
+if(page!==-1)filters.innerHTML+=btn('share-2','shareMenu()','Compartir')+(page===-2?btn('folder-open','zipfile.click()','Abrir ZIP')+'<a href="Onda.html" download style="color:var(--m)">Descargar ONDA</a>':'')
+visible=ids.filter(i=>{let o=songs[i];return keys.every((k,j)=>!F[j]||F[j]==o[k])&&norm([o.t,o.r,o.s,o.g].join(' ')).includes(norm(q.value.trim()))})
+filters.querySelector('button').disabled=!visible.some(allowed);if(visible.some(i=>songs[i].yt))filters.insertAdjacentHTML('beforeend','<small>Los videos se abren por separado y pueden incluir anuncios.</small>')
+if(filters.querySelectorAll('button')[1])filters.querySelectorAll('button')[1].disabled=!visible.length
+if(F.some(Boolean)||q.value)filters.innerHTML+=btn('rotate-ccw','go(page)','Limpiar filtros')
+rows.innerHTML=visible.map(i=>{let o=songs[i];return '<article><button onclick="start('+i+')" class="'+(i===cur?'on':'')+'">'+cover(o)+'</button><span>'+esc(o.g)+'</span><span>'+esc(o.s)+'</span>'+heart(i)+btn('circle-plus','add('+i+')')+'</article>'}).join('')||(q.value||F.some(Boolean)?'<p role=status>Sin resultados en esta selección.</p>':'<p>Usa ⊕ en la biblioteca para añadir música a tu playlist.</p>')
+now.innerHTML=cover(songs[cur])+heart(cur);controls.innerHTML=btn('shuffle','random=!random;render()','',random?'on':'')+btn('skip-back','step(-1)')+'<button id=play onclick="pausePlay()">'+icon(a.paused?'play':'pause')+'</button>'+btn('skip-forward','step(1)')+btn('repeat-1','loop=!loop;render()','',loop?'on':'');icons();names()
+if(originList>=0&&!queue.length)controls.querySelectorAll('[data-key^=skip]').forEach(b=>b.disabled=true)
+if(index>=0){
+ let nodes=[...region.querySelectorAll('button,select')]
+ let target=nodes.find(b=>b.id&&b.id===active.id||action&&b.getAttribute('onclick')===action)||nodes[index]||nodes.at(-1)||q
+ target.focus({preventScroll:true})
+}
+}
+let visible=[]
+function start(i,keep=false){if(songs[i].yt)return ytOpen(i);if(!allowed(i))return;sample.pause();if(!keep)originList=visible.includes(i)?page:-1;if(!keep)queue=visible.includes(i)?visible.filter(allowed):songs.map((_,j)=>j).filter(allowed);cur=i;a.src=songs[i].u;a.play().catch(e=>{if(e.name!='AbortError')alert('Pista no disponible. Revisa la conexión o prueba otra versión.')});render()}
+function step(d){if(!queue.length&&originList>=0)return;if(!queue.length)queue=songs.map((_,i)=>i).filter(allowed);let n=queue.length;start(queue[(queue.indexOf(cur)+(random&&n>1?1+Math.floor(Math.random()*(n-1)):d)+n)%n],true)}
+function pausePlay(){if(!a.src)start(cur);else if(a.paused)a.play();else a.pause()}
+a.onended=()=>loop?start(cur,true):queue.length>1&&step(1)
+a.onplay=a.onpause=()=>{play.innerHTML=icon(a.paused?'play':'pause');icons();names()}
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+a.ontimeupdate=a.onloadedmetadata=()=>{elapsed.textContent=clock(a.currentTime);duration.textContent=clock(a.duration||0);seek.value=1000*a.currentTime/a.duration||0}
+seek.oninput=()=>{if(a.duration)a.currentTime=a.duration*seek.value/1000};vol.oninput=()=>a.volume=vol.value/100;vol.oninput();q.oninput=render
+files.onchange=async()=>{let batch=[...files.files];for(let file of batch){let tags=await new Promise(done=>jsmediatags.read(file,{onSuccess:m=>done(m.tags),onError:()=>done({})}));let parts=file.name.replace(/\.[^.]+$/,'').split(' - ');songs.push({file,u:URL.createObjectURL(file),p:songs.length%6,t:tags.title||parts.pop(),r:tags.artist||parts.join(' - ')||'Sin artista',g:tags.genre||'Sin género',s:'Sin estilo'})}files.value='';save();go(-2)}
+const api='https://discoveryprovider.audius.co/v1/',sample=new Audio()
+let results=[],apple=[],seq=0
+const hosted=location.protocol.startsWith('http')
+function remote(id){if(hosted)return '/catalog/song?'+encodeURIComponent(id);return api+'tracks/'+id+'/stream'}
+function resetSearch(){seq++;sample.pause();online.innerHTML=''}
+function searchUI(){
+ resetSearch()
+ if(localOnly&&q.value.trim()){
+ online.innerHTML=btn('globe','changeSources();discover()','Buscar en línea')+'<small>Activa fuentes externas con posibles anuncios.</small>';icons();return
+ }
+ if(localOnly||!q.value.trim())return
+ online.innerHTML='<section style="flex-wrap:wrap">'+btn('globe','discover()','Buscar en línea','solid')+'<a target="_blank" rel="noopener" href="https://music.youtube.com/search?q='+encodeURIComponent(q.value.trim())+'">YouTube Music ↗</a></section><div id=hits></div>'
+}
+function hit(o,action,end){
+ return '<article><button onclick="'+action+'">'+icon('play')+'<b>'+esc(o.t)+'<small>'+esc(o.r)+'</small></b></button>'+end+'</article>'
+}
+const videos=[
+ ['Karol G','Provenza','ca48oMV59LU','KarolGVEVO'],
+ ['Luis Miguel','Ahora te puedes marchar','yG7MPEQm1-w','Warner Music México'],
+ ['Karol G y Shakira','TQG','jZGpkLElSu8','KarolGVEVO'],
+ ['Shakira','Hips Don’t Lie','DUT5rEU6pqM','shakiraVEVO'],
+ ['Shakira','Waka Waka','pRpeEdMmmQ0','shakiraVEVO'],
+ ['Shakira','Chantaje','6Mgqbai3fKo','shakiraVEVO'],
+ ['Shakira','La Tortura','Dsp_8Lm1eSk','shakiraVEVO']]
+const ytValid=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)
+function ytId(raw){
+ try{
+ let u=new URL(raw.trim()),host=u.hostname.replace(/^www\./,''),parts=u.pathname.split('/')
+ if(!['http:','https:'].includes(u.protocol)||!['youtube.com','m.youtube.com','music.youtube.com','youtu.be','youtube-nocookie.com'].includes(host))return
+ let id=host==='youtu.be'?parts[1]:parts[1]==='watch'?u.searchParams.get('v'):['shorts','embed','live'].includes(parts[1])?parts[2]:null
+ if(ytValid(id))return id
+ }catch{}
+}
+function ytOpen(i){
+ if(localOnly&&!confirm('Abrir YouTube fuera de ONDA solo esta vez. Puede haber anuncios.'))return
+ a.pause();sample.pause();window.open('https://www.youtube.com/watch?v='+songs[i].yt,'_blank','noopener')
+}
+function ytForm(n){
+ let known=videos[n]
+ popup('<h2>Guardar video</h2><small>En YouTube usa Compartir → Copiar enlace. Se guarda solo la referencia. Ver el video requiere internet y puede incluir anuncios.</small><form id=yform><input aria-label="Enlace de YouTube" id=yurl required placeholder="Pega el enlace de YouTube"><input id=ytitle maxlength=140 placeholder="Título (opcional)" aria-label="Título"><select id=ydest aria-label="Playlist" style="margin:12px 0;width:100%">'+lists.map((l,k)=>'<option value="'+k+'">'+esc(l.name)+'</option>').join('')+'<option value="-1">+ Nueva playlist</option></select><input id=ynew placeholder="Nombre de la playlist" maxlength=60><small role=alert id=yerror></small><button class=solid>Guardar enlace</button></form>')
+ ydest.value=page>=0?page:lists.length>1?1:0
+ ydest.onchange=()=>{ynew.hidden=ydest.value!='-1';ynew.required=!ynew.hidden};ydest.onchange()
+ if(known){yurl.value='https://youtu.be/'+known[2];ytitle.value=known[1]}
+ yform.onsubmit=e=>{
+ e.preventDefault()
+ let id=ytId(yurl.value),k=Number(ydest.value)
+ if(!id){yerror.textContent='Pega un enlace a un video individual de YouTube.';return}
+ if(k<0){if(!ynew.value.trim())return; k=lists.push({name:ynew.value.trim(),ids:[]})-1}
+ let v=videos.find(x=>x[2]===id),i=songs.findIndex(o=>o.yt===id)
+ if(i<0)i=songs.push({yt:id,t:ytitle.value.trim()||v?.[1]||'Video '+id,r:v?.[0]||'YouTube',g:'Video',s:'YouTube',p:2})-1
+ if(!lists[k].ids.includes(i))lists[k].ids.push(i)
+ save();go(k)
+ }
+}
+
+function watch(i){
+ if(localOnly)return
+ a.pause();sample.pause()
+ let [artist,title,id]=videos[i]
+ popup('<h2>'+title+'</h2><p>'+artist+' · YouTube</p><iframe title="Video oficial" width="100%" height="220" style="border:0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1"></iframe><p>Si el video no inicia, <a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener" onclick="box.close()">abrir en YouTube ↗</a></p>')
+}
+box.addEventListener('close',()=>box.querySelector('iframe')?.remove())
+const words=v=>norm(v).replace(/[^a-z0-9]/g,'')
+function videoList(){
+ let parts=norm(q.value).split(/\s+/).map(words).filter(Boolean)
+ let cards=videos.map(([r,t,id,c],i)=>parts.length&&parts.every(w=>words(r+t).includes(w)||words(t+r).includes(w))?'<article><button onclick="a.pause();sample.pause();window.open(&quot;https://www.youtube.com/watch?v='+id+'&quot;,&quot;_blank&quot;,&quot;noopener&quot;)">'+icon('youtube')+'<b>'+t+'<small>'+r+' · '+c+'</small></b></button><button onclick="watch('+i+')" style="font-size:12px;color:var(--m)">Ver aquí</button><button aria-label="Guardar video" onclick="ytForm('+i+')">'+icon('list-plus')+'</button></article>':'').join('')
+ return (cards?'<h2>Videos oficiales</h2><small>Toca el título para abrir YouTube ↗ · Puede incluir anuncios y restricciones por país.</small>'+cards:'')+'<h2>Buscar la canción completa</h2><small>El enlace de cada canción busca al intérprete y el título en YouTube. Elige el canal del artista o su sello. Apple Music ofrece una muestra en ONDA.</small><div id=itunes>Buscando…</div><details><summary>Otras versiones y remixes · Audius</summary><small>El intérprete puede variar. ⊕ guarda el enlace.</small><div id=au>Buscando…</div></details>'
+}
+function catalogCard(o,i){
+ let term=encodeURIComponent(o.artistName+' '+o.trackName+' oficial')
+ return '<div class=track><strong>'+esc(o.trackName)+'</strong><small>'+esc(o.artistName)+' · '+esc(o.collectionName||'')+'</small><section><a href="https://www.youtube.com/results?search_query='+term+'" target="_blank" rel="noopener" onclick="a.pause();sample.pause()">Buscar en YouTube ↗</a><a target="_blank" rel="noopener" onclick="a.pause();sample.pause()" href="'+esc(o.trackViewUrl)+'">Apple Music ↗</a>'+(o.previewUrl?'<button onclick="previewSong('+i+',this)">'+icon('play')+'<small>Muestra</small></button>':'')+'</section></div>'
+}
+
+async function discover(){
+ if(localOnly||!q.value.trim())return
+ searchUI()
+ let token=seq,term=encodeURIComponent(q.value.trim().toLowerCase())
+ hits.innerHTML=videoList();icons()
+ webRequest=new AbortController();let controller=webRequest;setTimeout(()=>controller.abort(),15000);let json=async url=>{
+ let request=async path=>{let r=await fetch(path,{signal:controller.signal});if(!r.ok)throw Error();return r.json()}
+ if(hosted)try{return await request('/catalog/'+(url.startsWith(api)?'audius':'apple')+'?'+term)}catch{}
+ return request(url)
+}
+ json(api+'tracks/search?query='+term).then(d=>{
+ if(token!==seq)return
+ results=d.data.filter(o=>o.is_streamable&&!o.is_stream_gated&&/^[a-zA-Z0-9]+$/.test(o.id)).slice(0,12).map(o=>({t:o.title,r:o.user.name,g:o.genre||'Otros',s:'Audius',p:1,aid:o.id,u:remote(o.id)}))
+ au.innerHTML=results.map((o,i)=>hit(o,'listen('+i+')',btn('circle-plus','add(cacheSong('+i+'))'))).join('')||'<p>Sin pistas disponibles.</p>';icons();names()
+ }).catch(()=>{if(token===seq)au.textContent='Audius no respondió. Vuelve a intentar.'})
+ json('https://itunes.apple.com/search?term='+term+'&entity=song&limit=10').then(d=>{
+ if(token!==seq)return
+ apple=d.results.filter(o=>/^https:\/\/music\.apple\.com\//.test(o.trackViewUrl)&&!/(?:\bcover\b|karaoke|remix|tribute|tributo|in the style of)/i.test(o.trackName+' '+o.artistName+' '+o.collectionName)).sort((a,b)=>Number(norm(b.artistName)===norm(q.value.trim()))-Number(norm(a.artistName)===norm(q.value.trim())))
+ itunes.innerHTML=apple.map(catalogCard).join('')||'<p>Sin coincidencias en el catálogo.</p>';icons()
+ }).catch(()=>{if(token===seq)itunes.textContent='Apple Music no respondió. Vuelve a intentar.'})
+}
+function cacheSong(i){
+ let o=results[i],j=songs.findIndex(x=>x.aid===o.aid)
+ if(j<0){j=songs.push(o)-1;save();render()}
+ return j
+}
+function listen(i){originList=-1;let j=cacheSong(i);queue=[j];start(j,true)}
+function previewSong(i,button){if(localOnly)return;
+ a.pause()
+ let src=new URL(apple[i].previewUrl),url=hosted&&src.hostname==='audio-ssl.itunes.apple.com'&&src.pathname.startsWith('/itunes-assets/AudioPreview')?location.origin+'/catalog/clip?'+encodeURIComponent(src.pathname):src.href,stop=sample.src===url&&!sample.paused
+ sample.pause();if(stop)return
+ sample.src=url;sample.volume=a.volume
+ button.querySelector('svg').outerHTML=icon('pause');icons()
+ sample.onpause=sample.onended=()=>{if(button.querySelector('svg')){button.querySelector('svg').outerHTML=icon('play');icons()}}
+ sample.play().catch(()=>{button.querySelector('small').textContent='Muestra no disponible. Abre Apple Music.'})
+}
+a.addEventListener('play',()=>sample.pause())
+q.oninput=()=>{render();searchUI()}
+q.onkeydown=e=>{if(e.key==='Enter'){q.blur();discover()}}
+
+function shareMenu(){
+ let ids=visible.slice()
+ if(!ids.length)return popup('<p>Agrega canciones antes de compartir.</p>')
+ let title=page<0?'Biblioteca':lists[page].name
+ let complete=page<0&&ids.length===songs.length
+ popup('<h2>Compartir '+esc(title)+'</h2><p>'+'<span id=count>'+ids.length+' de '+visible.length+'</span> pistas visibles · '+(complete?'Al seleccionar todas se incluyen favoritos y playlists.':'Se exporta solo tu selección.')+'</p><p>Los videos de YouTube y las pistas de Audius se guardan como enlaces. El ZIP contiene los audios locales originales con sus metadatos. Comparte solo música que tengas permiso para distribuir.</p>'+'<div id=pick>'+ids.map(i=>'<label><input type=checkbox checked value="'+i+'">'+esc(songs[i].t+' · '+songs[i].r)+'</label>').join('')+'</div>'+btn('download','pack()','Preparar ZIP','solid')+btn('list','catalog()','Solo títulos y artistas'))
+ pick.onchange=()=>{
+ ids=[...pick.querySelectorAll(':checked')].map(el=>Number(el.value))
+ count.textContent=ids.length+' de '+visible.length
+ box.querySelectorAll('button:not(:last-child)').forEach(b=>b.disabled=!ids.length)
+ }
+ window.catalog=()=>download(new Blob([title+'\n\n'+ids.map(i=>songs[i].r+' — '+songs[i].t).join('\n')]),'Onda.txt')
+ window.pack=async()=>{
+ try{
+ let z=new JSZip(),tracks=[],groups=complete&&ids.length===songs.length?lists.map((l,k)=>({name:l.name,fav:k===0,ids:l.ids.map(id=>ids.indexOf(id))})):[{name:page<0?'Selección de ONDA':title,ids:ids.map((_,i)=>i)}]
+ popup('<p id=progress>Preparando música…</p>')
+ for(let i of ids){
+ let {t,r,g,s,file,u,aid}=songs[i]
+ if(songs[i].yt){tracks.push({t,r,g,s,yt:songs[i].yt});continue}
+ if(aid){tracks.push({t,r,g,s,aid});continue}
+ let ext=file?.name.split('.').pop().toLowerCase()||'mp3'
+ if(!/^(mp3|wav|ogg|opus|flac|m4a|aac|webm|aiff|wma|mp4|oga|caf|alac)$/.test(ext))ext='audio'
+ let path=String(tracks.length+1).padStart(3,'0')+' - '+(r+' - '+t).replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,85)+'.'+ext
+ z.file(path,file||u.split(',')[1],{base64:!file})
+ tracks.push({t,r,g,s,path,demo:i<6?i:null})
+ }
+ z.file('onda.json',JSON.stringify({tracks,groups}))
+ let blob=await z.generateAsync({type:'blob'},m=>{if(window.progress)progress.textContent='Preparando música… '+Math.floor(m.percent)+'%'})
+ let f=new File([blob],'Onda.zip',{type:'application/zip'})
+ window.getZip=()=>download(f,f.name)
+ window.sendZip=()=>navigator.share({files:[f]}).catch(e=>{if(e.name!='AbortError')getZip()})
+ popup('<h2>Tu ZIP está listo</h2><p>Puedes extraer los audios en cualquier dispositivo o abrir el ZIP desde Biblioteca en ONDA.</p>'+btn('download','getZip()','Descargar ZIP','solid')+(navigator.canShare?.({files:[f]})?btn('share-2','sendZip()','Enviar archivo'):''))
+ }catch{popup('<p>No se pudo crear el ZIP. Intenta con una playlist más pequeña.</p>')}
+ }
+}
+function download(blob,name){let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)}
+zipfile.onchange=async()=>{
+ let f=zipfile.files[0];zipfile.value='';if(!f)return
+ try{
+ let z=await JSZip.loadAsync(f),size=0
+ for(let o of Object.values(z.files)){size+=o._data.uncompressedSize;if(size>536870912||o._data.compressedSize!==o._data.uncompressedSize)throw Error()}
+ let {tracks,groups}=JSON.parse(await z.file('onda.json').async('string')),extra=[],map=[]
+ if(!Array.isArray(tracks)||!Array.isArray(groups)||tracks.length>5000)throw Error()
+ for(let {t,r,g,s,path,demo,aid,yt} of tracks){
+ if(ytValid(yt)&&[t,r,g,s].every(v=>typeof v==='string'&&v.length<2048)){
+ let idx=songs.findIndex(o=>o.yt===yt)
+ if(idx<0){idx=songs.length+extra.length;extra.push({t,r,g,s,yt,p:2})}
+ map.push(idx);continue
+ }
+ if(typeof aid==='string'&&/^[a-zA-Z0-9]{1,32}$/.test(aid)&&[t,r,g,s].every(v=>typeof v==='string'&&v.length<2048)){
+ let idx=songs.findIndex(o=>o.aid===aid)
+ if(idx<0){idx=songs.length+extra.length;extra.push({t,r,g,s,aid,p:1,u:remote(aid)})}
+ map.push(idx);continue
+ }
+ if(![t,r,g,s,path].every(x=>typeof x==='string'&&x.length<2048)||!z.file(path)||/[\\/]/.test(path))throw Error()
+ if(Number.isInteger(demo)&&demo>=0&&demo<6){map.push(demo);continue}
+ let entry=z.file(path),n=entry._data.uncompressedSize
+ if((size+=n)>1073741824)throw Error()
+ let id=songs.findIndex(x=>x.file?.size===n&&x.t===t&&x.r===r)
+ if(id<0){
+ let file=new File([await entry.async('blob')],path,{type:'audio/'+path.split('.').pop()})
+ id=songs.length+extra.length;extra.push({t,r,g,s,file,p:id%6,u:URL.createObjectURL(file)})
+ }
+ map.push(id)
+ }
+ let incoming=groups.map(({name,ids,fav})=>{
+ if(typeof name!='string'||name.length>60||!Array.isArray(ids)||!ids.every(i=>Number.isInteger(i)&&i>=0&&i<map.length))throw Error()
+ return {name,ids:ids.map(i=>map[i]),fav}
+ })
+ songs.push(...extra)
+ for(let l of incoming){if(l.fav)lists[0].ids=[...new Set([...lists[0].ids,...l.ids])];else if(!lists.some(x=>x.name===l.name&&String(x.ids)===String(l.ids)))lists.push({name:l.name,ids:l.ids})}
+ save();go(-2);popup('<h2>Biblioteca actualizada</h2><p>'+extra.length+' pistas nuevas. Las playlists están en el menú.</p>')
+ }catch{popup('<p>Usa un ZIP creado por ONDA de hasta 512 MiB, sin modificar.</p>')}
+}
+
+let installEvent
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone
+if(standalone)installBtn.hidden=true
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+window.addEventListener('appinstalled',()=>{installBtn.hidden=true;installEvent=null})
+installBtn.onclick=async()=>{
+ if(installEvent){
+ const e=installEvent;installEvent=null
+ try{await e.prompt();if((await e.userChoice).outcome==='accepted')return}catch{}
+ }
+ popup('<h2>Instalar ONDA</h2><p><b>Android · Chrome</b>Abre el menú ⋮ y toca «Instalar aplicación» o «Agregar a pantalla principal».</p><p><b>iPhone · Safari</b>Toca Compartir y «Agregar a inicio». Activa «Abrir como app web» si aparece.</p><small>Si estás en otra app, abre el enlace en tu navegador. Inicia ONDA desde el icono con conexión la primera vez. Guarda una copia ZIP de tus playlists antes de cambiar de navegador.</small>')
+}
+if('serviceWorker' in navigator&&hosted){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{
+ if(await caches.match(new URL('Onda.html',location.href).href))offlineStatus.textContent='✓ Música local lista sin conexión'
+ }).catch(()=>offlineStatus.textContent='Sin conexión no disponible en este navegador')
+}
+
+render()
+</script></html>
