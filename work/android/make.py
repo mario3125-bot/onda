@@ -17,7 +17,7 @@ OndaExport.finish(name.endsWith('.zip'))
 open('assets/Onda.html','w').write(s)
 s=s.replace("+'<small>PLAYLISTS", """+btn('share-2','sendInstaller()','Compartir ONDA')+'<small>PLAYLISTS""")
 s=s.replace("function shareMenu(){","""function sendInstaller(){
- popup('<h2>Compartir ONDA</h2><p>ONDA 1.2 · Android 8 o posterior</p><p>Solo se enviará el instalador ONDA.apk. Tu música, tus enlaces y tus playlists se quedan en tu dispositivo.</p><small>Elige Quick Share o una aplicación que acepte archivos APK.</small>'+btn('send','box.close();OndaExport.shareApp()','Elegir destino','solid'))
+ popup('<h2>Compartir ONDA</h2><p>ONDA 1.3 · Android 8 o posterior</p><p>Solo se enviará el instalador ONDA.apk. Tu música, tus enlaces y tus playlists se quedan en tu dispositivo.</p><small>Elige Quick Share o una aplicación que acepte archivos APK.</small>'+btn('send','box.close();OndaExport.shareApp()','Elegir destino','solid'))
 }
 function shareMenu(){""")
 assert 'Compartir ONDA' in s and 'sendInstaller()' in s

@@ -1,4 +1,4 @@
-# ONDA 1.2
+# ONDA 1.3
 
 Reproductor para Android 8 o posterior con biblioteca local, favoritos, playlists, búsqueda, enlaces de YouTube y exportación ZIP. La reproducción de archivos locales funciona sin conexión. El catálogo en línea depende de cada proveedor. Los videos pueden contener anuncios y Apple Music ofrece muestras.
 
@@ -38,11 +38,24 @@ La música importada y los datos personales se almacenan en el dispositivo. La d
 
 ## Identificar canción
 
-ONDA 1.2 compara ocho segundos del micrófono con las pistas locales mediante diferencias espectrales. El análisis requiere Android System WebView actualizado, micrófono y permiso del usuario. Las huellas se conservan en memoria durante la sesión. No se guardan grabaciones. La primera comparación puede demorar en bibliotecas grandes. Los resultados usan los metadatos locales. El ruido o las versiones distintas pueden impedir la coincidencia. Para música fuera de la biblioteca, la opción externa abre la búsqueda de canciones de Google en Android, con Shazam como alternativa. El proveedor muestra el resultado.
+ONDA 1.3 compara ocho segundos del micrófono con las pistas locales mediante diferencias espectrales. El análisis requiere Android System WebView actualizado, micrófono y permiso del usuario. Las huellas se conservan en memoria durante la sesión. No se guardan grabaciones. La primera comparación puede demorar en bibliotecas grandes. Los resultados usan los metadatos locales. El ruido o las versiones distintas pueden impedir la coincidencia. Para música fuera de la biblioteca, la opción externa abre la búsqueda de canciones de Google en Android, con Shazam como alternativa. El proveedor muestra el resultado.
 
 Prueba desde la raíz con FFmpeg y Playwright
 
 ```sh
 ffmpeg -ss 15 -i work/1.mp3 -t 15 -ar 44100 -ac 1 /tmp/onda-test.wav
 python3 work/recognition_test.py /tmp/onda-test.wav "Ciudad neón"
+```
+
+### Diagnóstico en Samsung
+
+En Identificar canción, elige Google o Shazam para música externa. Si no se inicia la escucha automática, usa Abrir Google manualmente, toca el micrófono y selecciona Buscar canción. El permiso de cada servicio es independiente. Para los archivos de ONDA, el indicador de nivel muestra si llega sonido y hay mensajes distintos para permisos, silencio y captura interrumpida.
+
+Prueba de interfaz con micrófono y puente de Android simulados, desde la raíz del proyecto
+
+```sh
+mkdir -p work/ux
+cd work/ux
+ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 12 silent.wav
+python3 ../recognition_ux.py ../../output/ONDA.apk
 ```

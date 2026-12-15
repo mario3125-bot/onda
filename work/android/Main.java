@@ -7,17 +7,49 @@ import android.webkit.*;
 import android.widget.Toast;
 import java.io.*;
 public class Main extends Activity {
- PermissionRequest pending;
- void allowMic(PermissionRequest req){
-  if(!isFinishing()&&HOME.equals(web.getUrl())&&web.hasWindowFocus())req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
-  else req.deny();
+ private static final int MIC_PERMISSION=9;
+ private static final String GOOGLE="com.google.android.googlequicksearchbox";
+ private PermissionRequest pending;
+ private boolean requestingMic, foreground;
+ private boolean trustedRequest(PermissionRequest request){
+  Uri origin=request.getOrigin();
+  return HOME.equals(web.getUrl()) && "https".equals(origin.getScheme())
+    && "appassets.androidplatform.net".equals(origin.getHost())
+    && (origin.getPort()==-1||origin.getPort()==443)
+    && java.util.Arrays.asList(request.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE);
  }
- public void onRequestPermissionsResult(int code,String[] names,int[] results){
+ private void finishMicRequest(){
+  // Android may return the permission result while the system dialog still has focus.
+  if(pending==null||requestingMic||!foreground)return;
+  PermissionRequest req=pending; pending=null;
+  if(!isFinishing()&&!isDestroyed()&&trustedRequest(req)
+      &&checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED){
+   req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+  }else req.deny();
+ }
+ @Override protected void onResume(){
+  super.onResume(); foreground=true;
+  finishMicRequest();
+ }
+ @Override protected void onPause(){
+  foreground=false; super.onPause();
+ }
+ @Override protected void onStop(){
+  if(pending!=null&&!requestingMic){pending.deny();pending=null;}
+  super.onStop();
+ }
+ @Override protected void onDestroy(){
+  if(pending!=null){pending.deny();pending=null;}
+  super.onDestroy();
+ }
+ @Override public void onRequestPermissionsResult(int code,String[] names,int[] results){
   super.onRequestPermissionsResult(code,names,results);
-  if(code!=9||pending==null)return;
-  PermissionRequest req=pending;pending=null;
-  if(results.length>0&&results[0]==0&&HOME.equals(web.getUrl()))req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
-  else req.deny();
+  if(code!=MIC_PERMISSION)return;
+  requestingMic=false;
+  if(pending==null)return;
+  if(results.length!=1||results[0]!=android.content.pm.PackageManager.PERMISSION_GRANTED){
+   pending.deny();pending=null;
+  }else finishMicRequest();
  }
  WebView web; ValueCallback<Uri[]> picker;
  static final String HOME="https://appassets.androidplatform.net/Onda.html";
@@ -38,10 +70,16 @@ public class Main extends Activity {
    }
   });
   web.setWebChromeClient(new WebChromeClient(){
-   public void onPermissionRequest(PermissionRequest req){
-    if(pending!=null||!HOME.equals(web.getUrl())||!"https://appassets.androidplatform.net".equals(req.getOrigin().toString().replaceAll("/$",""))||!java.util.Arrays.asList(req.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)){req.deny();return;}
-    if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==0)allowMic(req);
-    else{pending=req;requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},9);}
+   @Override public void onPermissionRequest(PermissionRequest req){
+    if(pending!=null||requestingMic||!foreground||!trustedRequest(req)){req.deny();return;}
+    pending=req;
+    if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED){
+     finishMicRequest();
+    }else{
+     requestingMic=true;
+     try{requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},MIC_PERMISSION);}
+     catch(RuntimeException error){requestingMic=false;pending=null;req.deny();}
+    }
    }
    public void onPermissionRequestCanceled(PermissionRequest req){if(req==pending)pending=null;}
    public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){
@@ -55,15 +93,55 @@ public class Main extends Activity {
  }
  void msg(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
  File tmp; FileOutputStream stream; boolean saving;
+ private boolean launch(Intent intent){
+  try{startActivity(intent);return true;}
+  catch(ActivityNotFoundException | SecurityException missing){return false;}
+ }
+ private boolean launchApp(String packageName){
+  Intent intent=getPackageManager().getLaunchIntentForPackage(packageName);
+  return intent!=null&&launch(intent);
+ }
+ private boolean trustedScreen(){
+  return foreground&&!isFinishing()&&!isDestroyed()&&HOME.equals(web.getUrl());
+ }
+ private void openGoogleSearch(){
+  // The direct recognition intent is not available on every Google app version.
+  if(launchApp(GOOGLE)){
+   msg("En Google toca el micrófono y luego Buscar canción.");
+   return;
+  }
+  new android.app.AlertDialog.Builder(this)
+   .setTitle("Google no está disponible")
+   .setMessage("Puedes abrir Shazam para identificar la canción. El servicio gestiona el micrófono y muestra los resultados.")
+   .setPositiveButton("Abrir Shazam",(dialog,which)->{
+    if(!launchApp("com.shazam.android")&&!launch(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.shazam.com/"))))
+      msg("No se pudo abrir Shazam. Comprueba que tengas un navegador instalado.");
+   })
+   .setNegativeButton("Cancelar",null).show();
+ }
  public class Export{
   @JavascriptInterface public void identify(){
    runOnUiThread(()->{
-    if(!HOME.equals(web.getUrl()))return;
-    try{startActivity(new Intent("com.google.android.googlequicksearchbox.MUSIC_SEARCH").setPackage("com.google.android.googlequicksearchbox"));}
-    catch(Exception e){
-     try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.shazam.com/")));}
-     catch(Exception ignored){msg("Abre Google y pulsa el micrófono y Buscar canción.");}
-    }
+    if(!trustedScreen())return;
+    Intent direct=new Intent(GOOGLE+".MUSIC_SEARCH").setPackage(GOOGLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if(!launch(direct))openGoogleSearch();
+   });
+  }
+  @JavascriptInterface public void openGoogle(){
+   runOnUiThread(()->{if(trustedScreen())openGoogleSearch();});
+  }
+  @JavascriptInterface public void shazam(){
+   runOnUiThread(()->{
+    if(trustedScreen()&&!launchApp("com.shazam.android")&&!launch(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.shazam.com/"))))
+     msg("Abre Shazam desde tu teléfono.");
+   });
+  }
+  @JavascriptInterface public void micSettings(){
+   runOnUiThread(()->{
+    if(!trustedScreen())return;
+    Intent settings=new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+         Uri.fromParts("package",getPackageName(),null));
+    if(!launch(settings))msg("En Ajustes abre Aplicaciones, ONDA, Permisos y Micrófono.");
    });
   }
   @JavascriptInterface public void shareApp(){
