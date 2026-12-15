@@ -1,4 +1,4 @@
-# ONDA 1.1
+# ONDA 1.2
 
 Reproductor para Android 8 o posterior con biblioteca local, favoritos, playlists, búsqueda, enlaces de YouTube y exportación ZIP. La reproducción de archivos locales funciona sin conexión. El catálogo en línea depende de cada proveedor. Los videos pueden contener anuncios y Apple Music ofrece muestras.
 
@@ -35,3 +35,14 @@ sha256sum -c SHA256SUMS
 ```
 
 La música importada y los datos personales se almacenan en el dispositivo. La distribución no contiene claves privadas ni bibliotecas de usuarios.
+
+## Identificar canción
+
+ONDA 1.2 compara ocho segundos del micrófono con las pistas locales mediante diferencias espectrales. El análisis requiere Android System WebView actualizado, micrófono y permiso del usuario. Las huellas se conservan en memoria durante la sesión. No se guardan grabaciones. La primera comparación puede demorar en bibliotecas grandes. Los resultados usan los metadatos locales. El ruido o las versiones distintas pueden impedir la coincidencia. Para música fuera de la biblioteca, la opción externa abre la búsqueda de canciones de Google en Android, con Shazam como alternativa. El proveedor muestra el resultado.
+
+Prueba desde la raíz con FFmpeg y Playwright
+
+```sh
+ffmpeg -ss 15 -i work/1.mp3 -t 15 -ar 44100 -ac 1 /tmp/onda-test.wav
+python3 work/recognition_test.py /tmp/onda-test.wav "Ciudad neón"
+```

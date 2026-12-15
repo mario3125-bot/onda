@@ -73,7 +73,7 @@ let action=active.getAttribute('onclick'),index=region?[...region.querySelectorA
 
 mode.innerHTML=btn(localOnly?'shield-check':'globe','changeSources()',localOnly?'Sin anuncios · Solo local':'En línea · Posibles anuncios',localOnly?'on':'')+'<small>'+(localOnly?'Toca para habilitar fuentes externas.':'Toca para volver al modo local.')+'</small>'
 
-mode.innerHTML+=btn('youtube','ytForm()','Guardar video')
+mode.innerHTML+=btn('mic','identify()','Identificar canción','on')+btn('youtube','ytForm()','Guardar video')
 side.innerHTML='<strong>'+icon('audio-lines')+'Onda</strong>'+btn('compass','go(-1)','Explorar',page==-1?'on':'')+btn('library','go(-2)','Biblioteca',page==-2?'on':'')+btn('heart','go(0)','Favoritos',page==0?'on':'')+'<small>PLAYLISTS</small>'+btn('circle-plus','create(-1)','Nueva playlist')+lists.slice(1).map((l,k)=>btn('list-music','go('+(k+1)+')',l.name,page==k+1?'on':'')).join('')
 let h=songs[slide],home=page==-1&&!q.value
 toparea.innerHTML=home?'<div id=hero style="background-image:linear-gradient(90deg,#100e19ee,transparent),url('+pics[slide]+')"><div class=tag>PISTA DESTACADA</div><h1>'+h.t+'</h1><p>'+h.r+' · '+h.g+' · '+h.s+'</p>'+btn('play','start('+slide+')','Escuchar','solid')+'<section id=arrows>'+btn('chevron-left','slide=(slide+5)%6;render()')+btn('chevron-right','slide=(slide+1)%6;render()')+'</section></div><h2>Explora por género</h2><div id=cards>'+songs.slice(0,6).map((o,i)=>'<button onclick="go(-2);F[0]=songs['+i+'].g;render()" style="background-image:linear-gradient(0deg,#090916de,transparent),url('+pics[o.p]+')">'+o.g+'</button>').join('')+'</div>':''

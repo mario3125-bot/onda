@@ -7,6 +7,18 @@ import android.webkit.*;
 import android.widget.Toast;
 import java.io.*;
 public class Main extends Activity {
+ PermissionRequest pending;
+ void allowMic(PermissionRequest req){
+  if(!isFinishing()&&HOME.equals(web.getUrl())&&web.hasWindowFocus())req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+  else req.deny();
+ }
+ public void onRequestPermissionsResult(int code,String[] names,int[] results){
+  super.onRequestPermissionsResult(code,names,results);
+  if(code!=9||pending==null)return;
+  PermissionRequest req=pending;pending=null;
+  if(results.length>0&&results[0]==0&&HOME.equals(web.getUrl()))req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+  else req.deny();
+ }
  WebView web; ValueCallback<Uri[]> picker;
  static final String HOME="https://appassets.androidplatform.net/Onda.html";
  public void onCreate(Bundle state){
@@ -26,6 +38,12 @@ public class Main extends Activity {
    }
   });
   web.setWebChromeClient(new WebChromeClient(){
+   public void onPermissionRequest(PermissionRequest req){
+    if(pending!=null||!HOME.equals(web.getUrl())||!"https://appassets.androidplatform.net".equals(req.getOrigin().toString().replaceAll("/$",""))||!java.util.Arrays.asList(req.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)){req.deny();return;}
+    if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==0)allowMic(req);
+    else{pending=req;requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},9);}
+   }
+   public void onPermissionRequestCanceled(PermissionRequest req){if(req==pending)pending=null;}
    public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){
     if(picker!=null)picker.onReceiveValue(null);picker=cb;
     boolean multi=p.getMode()==FileChooserParams.MODE_OPEN_MULTIPLE;
@@ -38,6 +56,16 @@ public class Main extends Activity {
  void msg(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
  File tmp; FileOutputStream stream; boolean saving;
  public class Export{
+  @JavascriptInterface public void identify(){
+   runOnUiThread(()->{
+    if(!HOME.equals(web.getUrl()))return;
+    try{startActivity(new Intent("com.google.android.googlequicksearchbox.MUSIC_SEARCH").setPackage("com.google.android.googlequicksearchbox"));}
+    catch(Exception e){
+     try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.shazam.com/")));}
+     catch(Exception ignored){msg("Abre Google y pulsa el micrófono y Buscar canción.");}
+    }
+   });
+  }
   @JavascriptInterface public void shareApp(){
    runOnUiThread(()->{
     if(!HOME.equals(web.getUrl()))return;
