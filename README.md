@@ -1,4 +1,4 @@
-# ONDA 1.3
+# ONDA 1.4
 
 Reproductor para Android 8 o posterior con biblioteca local, favoritos, playlists, búsqueda, enlaces de YouTube y exportación ZIP. La reproducción de archivos locales funciona sin conexión. El catálogo en línea depende de cada proveedor. Los videos pueden contener anuncios y Apple Music ofrece muestras.
 
@@ -58,4 +58,20 @@ mkdir -p work/ux
 cd work/ux
 ffmpeg -f lavfi -i anullsrc=r=44100:cl=mono -t 12 silent.wav
 python3 ../recognition_ux.py ../../output/ONDA.apk
+```
+
+## Actualizaciones desde ONDA 1.4
+
+La primera instalación de 1.4 se hace sobre la versión anterior con el APK firmado. Al iniciar la app Android, ONDA comprueba la versión pública si han pasado 24 horas desde la consulta correcta anterior. Si hay una oferta pendiente, se vuelve a verificar al abrir. No se ejecuta ningún servicio en segundo plano. Se puede desactivar la consulta en Menú → Actualizaciones o buscar manualmente.
+
+El botón Actualizar ahora guarda una copia interna de toda la biblioteca antes de descargar. El instalador verifica SHA-256, identificador, versión superior y certificado coincidente. El usuario elige dónde guardar el APK y confirma la actualización desde Mis archivos. No se requiere acceso general al almacenamiento.
+
+La copia interna se guarda en IndexedDB en el mismo origen de la versión 1.3. Se conserva un punto de recuperación y restaurarlo intercambia la copia y la biblioteca actual. El respaldo manual reemplaza el anterior. Si se desinstala ONDA o se borran los datos del sistema se pierde la copia interna. Exportar ZIP antes de cambiar de teléfono. Los ZIP grandes requieren espacio y memoria disponibles, con un límite de importación de 512 MiB.
+
+Para publicar otra versión, aumentar el código y el nombre en el manifiesto, sincronizar el historial y la versión en el código y firmar con la misma clave privada. Publicar juntos ONDA.apk y site/version.json con los nuevos valores code, version, notes y sha256 en la raíz del sitio. Conservar el mismo dominio. No incluir ninguna clave en el repositorio.
+
+La prueba de migración usa dos APK y un puente simulado de actualizaciones en Chromium. Ejecutar desde la raíz con el APK 1.3 guardado fuera del repositorio.
+
+```sh
+python3 work/update_test.py /tmp/ONDA-1.3.apk output/ONDA.apk
 ```

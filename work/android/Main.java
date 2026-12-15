@@ -7,6 +7,7 @@ import android.webkit.*;
 import android.widget.Toast;
 import java.io.*;
 public class Main extends Activity {
+ private Updates updates;
  private static final int MIC_PERMISSION=9;
  private static final String GOOGLE="com.google.android.googlequicksearchbox";
  private PermissionRequest pending;
@@ -89,7 +90,7 @@ public class Main extends Activity {
     catch(Exception e){cb.onReceiveValue(null);picker=null;}return true;
    }
   });
-  web.addJavascriptInterface(new Export(),"OndaExport");web.loadUrl(HOME);
+  updates=new Updates(this);web.addJavascriptInterface(updates,"OndaUpdates");web.addJavascriptInterface(new Export(),"OndaExport");web.loadUrl(HOME);
  }
  void msg(String s){Toast.makeText(this,s,Toast.LENGTH_LONG).show();}
  File tmp; FileOutputStream stream; boolean saving;
@@ -101,7 +102,7 @@ public class Main extends Activity {
   Intent intent=getPackageManager().getLaunchIntentForPackage(packageName);
   return intent!=null&&launch(intent);
  }
- private boolean trustedScreen(){
+ boolean trustedScreen(){
   return foreground&&!isFinishing()&&!isDestroyed()&&HOME.equals(web.getUrl());
  }
  private void openGoogleSearch(){
@@ -171,6 +172,7 @@ public class Main extends Activity {
  }
  protected void onActivityResult(int code,int result,Intent data){
   super.onActivityResult(code,result,data);
+  if(code==14){updates.result(result,data);return;}
   if(code==1&&picker!=null){
    Uri[] uris=null;
    if(result==RESULT_OK&&data!=null){

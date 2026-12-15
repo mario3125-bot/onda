@@ -10,7 +10,7 @@ a{color:var(--m);font-size:13px}#online{margin-bottom:18px}#hits>div{margin-top:
 </script>
 <input hidden type=file accept=".zip" id=zipfile><aside id=side></aside><main><section id=mobile><strong><i data-lucide=audio-lines></i>Onda</strong><button onclick="popup(side.innerHTML)"><i data-lucide=menu></i> Menú</button></section>
 <header><label><i data-lucide=search></i><input type=search id=q placeholder="Buscar canciones, artistas o estilos"></label><button class=solid onclick="files.click()"><i data-lucide=plus></i>Importar</button></header><section id=installRow><button id=installBtn><i data-lucide=smartphone></i>Instalar ONDA</button><small role=status id=offlineStatus></small></section>
-<input hidden id=files multiple type=file accept="audio/*"><section id=mode style="flex-wrap:wrap;margin-bottom:16px;gap:6px"></section><div id=online></div><div id=toparea></div><h2 id=heading></h2><section id=filters></section><div id=rows></div></main>
+<input hidden id=files multiple type=file accept="audio/*"><section id=mode style="flex-wrap:wrap;margin-bottom:16px;gap:6px"></section><div id=updateNotice role=status></div><div id=online></div><div id=toparea></div><h2 id=heading></h2><section id=filters></section><div id=rows></div></main>
 <footer><section id=now></section><center><section id=controls></section><section><time id=elapsed>0:00</time><input aria-label=Posición type=range id=seek value=0 max=1000><time id=duration>0:00</time></section></center><section><i data-lucide=volume-2></i><input aria-label=Volumen id=vol type=range value=75></section></footer>
 <dialog id=box></dialog>
 <script>
@@ -19,8 +19,19 @@ let songs=['Horizonte','Ciudad neón','Luz de abril','Café de lluvia','Neblina'
 let lists=[{name:'Favoritos',ids:[]}],page=-1,cur=0,slide=0,queue=[],random=false,loop=false,F=['','',''],db
 const request=indexedDB.open('onda1',1)
 request.onupgradeneeded=()=>request.result.createObjectStore('data')
-request.onsuccess=()=>{db=request.result;let get=db.transaction('data').objectStore('data').get('library');get.onsuccess=()=>{if(get.result){lists=get.result.l;songs.push(...get.result.x.map(o=>({...o,u:o.yt?null:o.aid?remote(o.aid):URL.createObjectURL(o.file)})));render()}}}
-function save(){if(!db)return alert('Almacenamiento local no disponible');let tr=db.transaction('data','readwrite');tr.onabort=()=>alert('No se pudo guardar. Revisa el espacio disponible.');tr.objectStore('data').put({l:lists,x:songs.slice(6)},'library')}
+request.onerror=()=>alert("No se pudo abrir la biblioteca. No borres los datos de ONDA.");request.onsuccess=()=>{db=request.result;let get=db.transaction('data').objectStore('data').get('library');get.onsuccess=()=>{if(get.result){lists=get.result.l;songs.push(...get.result.x.map(o=>({...o,u:o.yt?null:o.aid?remote(o.aid):URL.createObjectURL(o.file)})))
+ const pref=get.result.prefs
+ if(pref){
+  if(!localStorage.ondaSources)localOnly=pref.localOnly
+  random=pref.random;loop=pref.loop;vol.value=pref.volume*100;a.volume=pref.volume
+ }
+ render()
+ }
+
+ try{const settings=JSON.parse(localStorage.ondaPlayback||'null');if(settings){random=settings.random;loop=settings.loop;a.volume=settings.volume;vol.value=a.volume*100;render()}}catch{}
+ initUpdates(!!get.result)
+}}
+function save(){if(!db||!libraryLoaded)return alert('Almacenamiento local no disponible');let tr=db.transaction('data','readwrite');tr.onabort=()=>alert('No se pudo guardar. Revisa el espacio disponible.');tr.objectStore('data').put(snapshot(),'library')}
 function popup(html){box.innerHTML=html+btn('x','box.close()','Cerrar');box.showModal();icons()}
 function go(n){resetSearch();page=n;q.value='';F=['','',''];box.close();render();scrollTo(0,0)}
 function create(i){popup('<h2>Nueva playlist</h2><form id=form><input required maxlength=60 placeholder="Nombre de playlist" id=nm><button class=solid>Crear playlist</button></form>');form.onsubmit=e=>{e.preventDefault();if(!nm.value.trim())return;lists.push({name:nm.value.trim(),ids:i>=0?[i]:[]});save();go(lists.length-1)}}
@@ -74,7 +85,7 @@ let action=active.getAttribute('onclick'),index=region?[...region.querySelectorA
 mode.innerHTML=btn(localOnly?'shield-check':'globe','changeSources()',localOnly?'Sin anuncios · Solo local':'En línea · Posibles anuncios',localOnly?'on':'')+'<small>'+(localOnly?'Toca para habilitar fuentes externas.':'Toca para volver al modo local.')+'</small>'
 
 mode.innerHTML+=btn('mic','identify()','Identificar canción','on')+btn('youtube','ytForm()','Guardar video')
-side.innerHTML='<strong>'+icon('audio-lines')+'Onda</strong>'+btn('compass','go(-1)','Explorar',page==-1?'on':'')+btn('library','go(-2)','Biblioteca',page==-2?'on':'')+btn('heart','go(0)','Favoritos',page==0?'on':'')+'<small>PLAYLISTS</small>'+btn('circle-plus','create(-1)','Nueva playlist')+lists.slice(1).map((l,k)=>btn('list-music','go('+(k+1)+')',l.name,page==k+1?'on':'')).join('')
+side.innerHTML='<strong>'+icon('audio-lines')+'Onda</strong>'+btn('compass','go(-1)','Explorar',page==-1?'on':'')+btn('library','go(-2)','Biblioteca',page==-2?'on':'')+btn('heart','go(0)','Favoritos',page==0?'on':'')+(window.OndaUpdates?btn('refresh-cw','updatesMenu()','Actualizaciones'):'')+'<small>PLAYLISTS</small>'+btn('circle-plus','create(-1)','Nueva playlist')+lists.slice(1).map((l,k)=>btn('list-music','go('+(k+1)+')',l.name,page==k+1?'on':'')).join('')
 let h=songs[slide],home=page==-1&&!q.value
 toparea.innerHTML=home?'<div id=hero style="background-image:linear-gradient(90deg,#100e19ee,transparent),url('+pics[slide]+')"><div class=tag>PISTA DESTACADA</div><h1>'+h.t+'</h1><p>'+h.r+' · '+h.g+' · '+h.s+'</p>'+btn('play','start('+slide+')','Escuchar','solid')+'<section id=arrows>'+btn('chevron-left','slide=(slide+5)%6;render()')+btn('chevron-right','slide=(slide+1)%6;render()')+'</section></div><h2>Explora por género</h2><div id=cards>'+songs.slice(0,6).map((o,i)=>'<button onclick="go(-2);F[0]=songs['+i+'].g;render()" style="background-image:linear-gradient(0deg,#090916de,transparent),url('+pics[o.p]+')">'+o.g+'</button>').join('')+'</div>':''
 if(localOnly&&page>=0&&lists[page].ids.some(i=>songs[i].aid&&!allowed(i)))toparea.innerHTML='<small>Las pistas en línea siguen guardadas y se omiten en modo local.</small>';heading.textContent=q.value?'Resultados':home?'Para ti':page==-2?'Mi biblioteca':lists[page].name
@@ -86,7 +97,7 @@ filters.querySelector('button').disabled=!visible.some(allowed);if(visible.some(
 if(filters.querySelectorAll('button')[1])filters.querySelectorAll('button')[1].disabled=!visible.length
 if(F.some(Boolean)||q.value)filters.innerHTML+=btn('rotate-ccw','go(page)','Limpiar filtros')
 rows.innerHTML=visible.map(i=>{let o=songs[i];return '<article><button onclick="start('+i+')" class="'+(i===cur?'on':'')+'">'+cover(o)+'</button><span>'+esc(o.g)+'</span><span>'+esc(o.s)+'</span>'+heart(i)+btn('circle-plus','add('+i+')')+'</article>'}).join('')||(q.value||F.some(Boolean)?'<p role=status>Sin resultados en esta selección.</p>':'<p>Usa ⊕ en la biblioteca para añadir música a tu playlist.</p>')
-now.innerHTML=cover(songs[cur])+heart(cur);controls.innerHTML=btn('shuffle','random=!random;render()','',random?'on':'')+btn('skip-back','step(-1)')+'<button id=play onclick="pausePlay()">'+icon(a.paused?'play':'pause')+'</button>'+btn('skip-forward','step(1)')+btn('repeat-1','loop=!loop;render()','',loop?'on':'');icons();names()
+now.innerHTML=cover(songs[cur])+heart(cur);controls.innerHTML=btn('shuffle','random=!random;rememberPlayback();render()','',random?'on':'')+btn('skip-back','step(-1)')+'<button id=play onclick="pausePlay()">'+icon(a.paused?'play':'pause')+'</button>'+btn('skip-forward','step(1)')+btn('repeat-1','loop=!loop;rememberPlayback();render()','',loop?'on':'');icons();names()
 if(originList>=0&&!queue.length)controls.querySelectorAll('[data-key^=skip]').forEach(b=>b.disabled=true)
 if(index>=0){
  let nodes=[...region.querySelectorAll('button,select')]
@@ -102,7 +113,7 @@ a.onended=()=>loop?start(cur,true):queue.length>1&&step(1)
 a.onplay=a.onpause=()=>{play.innerHTML=icon(a.paused?'play':'pause');icons();names()}
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 a.ontimeupdate=a.onloadedmetadata=()=>{elapsed.textContent=clock(a.currentTime);duration.textContent=clock(a.duration||0);seek.value=1000*a.currentTime/a.duration||0}
-seek.oninput=()=>{if(a.duration)a.currentTime=a.duration*seek.value/1000};vol.oninput=()=>a.volume=vol.value/100;vol.oninput();q.oninput=render
+seek.oninput=()=>{if(a.duration)a.currentTime=a.duration*seek.value/1000};vol.oninput=()=>a.volume=vol.value/100;vol.onchange=rememberPlayback;vol.oninput();q.oninput=render
 files.onchange=async()=>{let batch=[...files.files];for(let file of batch){let tags=await new Promise(done=>jsmediatags.read(file,{onSuccess:m=>done(m.tags),onError:()=>done({})}));let parts=file.name.replace(/\.[^.]+$/,'').split(' - ');songs.push({file,u:URL.createObjectURL(file),p:songs.length%6,t:tags.title||parts.pop(),r:tags.artist||parts.join(' - ')||'Sin artista',g:tags.genre||'Sin género',s:'Sin estilo'})}files.value='';save();go(-2)}
 const api='https://discoveryprovider.audius.co/v1/',sample=new Audio()
 let results=[],apple=[],seq=0
@@ -217,21 +228,21 @@ a.addEventListener('play',()=>sample.pause())
 q.oninput=()=>{render();searchUI()}
 q.onkeydown=e=>{if(e.key==='Enter'){q.blur();discover()}}
 
-function shareMenu(){
- let ids=visible.slice()
+function shareMenu(all=false){
+ let ids=all?songs.map((_,i)=>i):visible.slice(),total=ids.length
  if(!ids.length)return popup('<p>Agrega canciones antes de compartir.</p>')
- let title=page<0?'Biblioteca':lists[page].name
- let complete=page<0&&ids.length===songs.length
- popup('<h2>Compartir '+esc(title)+'</h2><p>'+'<span id=count>'+ids.length+' de '+visible.length+'</span> pistas visibles · '+(complete?'Al seleccionar todas se incluyen favoritos y playlists.':'Se exporta solo tu selección.')+'</p><p>Los videos de YouTube y las pistas de Audius se guardan como enlaces. El ZIP contiene los audios locales originales con sus metadatos. Comparte solo música que tengas permiso para distribuir.</p>'+'<div id=pick>'+ids.map(i=>'<label><input type=checkbox checked value="'+i+'">'+esc(songs[i].t+' · '+songs[i].r)+'</label>').join('')+'</div>'+btn('download','pack()','Preparar ZIP','solid')+btn('list','catalog()','Solo títulos y artistas'))
+ let title=all||page<0?'Biblioteca':lists[page].name
+ let complete=(all||page<0)&&ids.length===songs.length
+ popup('<h2>Compartir '+esc(title)+'</h2><p>'+'<span id=count>'+ids.length+' de '+total+'</span> pistas visibles · '+(complete?'Al seleccionar todas se incluyen favoritos y playlists.':'Se exporta solo tu selección.')+'</p><p>Los videos de YouTube y las pistas de Audius se guardan como enlaces. El ZIP contiene los audios locales originales con sus metadatos. Comparte solo música que tengas permiso para distribuir.</p>'+'<div id=pick>'+ids.map(i=>'<label><input type=checkbox checked value="'+i+'">'+esc(songs[i].t+' · '+songs[i].r)+'</label>').join('')+'</div>'+btn('download','pack()','Preparar ZIP','solid')+btn('list','catalog()','Solo títulos y artistas'))
  pick.onchange=()=>{
  ids=[...pick.querySelectorAll(':checked')].map(el=>Number(el.value))
- count.textContent=ids.length+' de '+visible.length
+ count.textContent=ids.length+' de '+total
  box.querySelectorAll('button:not(:last-child)').forEach(b=>b.disabled=!ids.length)
  }
  window.catalog=()=>download(new Blob([title+'\n\n'+ids.map(i=>songs[i].r+' — '+songs[i].t).join('\n')]),'Onda.txt')
  window.pack=async()=>{
  try{
- let z=new JSZip(),tracks=[],groups=complete&&ids.length===songs.length?lists.map((l,k)=>({name:l.name,fav:k===0,ids:l.ids.map(id=>ids.indexOf(id))})):[{name:page<0?'Selección de ONDA':title,ids:ids.map((_,i)=>i)}]
+ let z=new JSZip(),tracks=[],groups=complete&&ids.length===songs.length?lists.map((l,k)=>({name:l.name,fav:k===0,ids:l.ids.map(id=>ids.indexOf(id))})):[{name:all||page<0?'Selección de ONDA':title,ids:ids.map((_,i)=>i)}]
  popup('<p id=progress>Preparando música…</p>')
  for(let i of ids){
  let {t,r,g,s,file,u,aid}=songs[i]

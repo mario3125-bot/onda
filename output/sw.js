@@ -1,4 +1,4 @@
-const name='onda-shell-3', assets=['Onda.html','onda.webmanifest','180.png','192.png','512.png'].map(f=>new URL(f,self.location.href).href)
+const name='onda-shell-4', assets=['Onda.html','onda.webmanifest','180.png','192.png','512.png'].map(f=>new URL(f,self.location.href).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(name)
  await Promise.all(assets.map(async url=>{
